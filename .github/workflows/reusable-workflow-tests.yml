@@ -1,5 +1,8 @@
 # Release component: reusable-workflow-tests
 # Pin from another repo as reusable-workflow-tests.yml@reusable-workflow-tests/v0.
+#
+# Runs a pytest suite from the calling repository, with pytest and PyYAML
+# installed. Works with any trigger.
 name: Workflow Contract Tests
 
 on:
