@@ -85,14 +85,14 @@ class TestEveryReference:
         assert classify_reference(value) != "workspace-relative", (
             f"{where}: {key}: {value!r} -- './' resolves against the caller's "
             "checkout, which is wrong inside a reusable workflow or composite "
-            "action (#36). Use '$/'."
+            "action (NerdIT-Tech/.github#36). Use '$/'."
         )
 
     def test_no_fully_qualified_self_references(self, where, key, value):
         if is_exempt_self_reference(where, value):
             pytest.skip("documented self-qualified exemption (conftest)")
         assert classify_reference(value) != "self-qualified", (
-            f"{where}: {key}: {value!r} -- this repo is NerdIT-Tech/.github; "
+            f"{where}: {key}: {value!r} -- this repo is NerdIT-Tech/actions; "
             "reference it with '$/' so the ref cannot drift from the running commit"
         )
 

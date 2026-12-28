@@ -31,7 +31,7 @@ steps:
       aws-region: us-east-1
 
   - id: lock
-    uses: NerdIT-Tech/.github/.github/actions/terraform-plan-lock-release@terraform-plan-lock-release/v1
+    uses: NerdIT-Tech/actions/.github/actions/terraform-plan-lock-release@terraform-plan-lock-release/v1
     with:
       pr-number: ${{ github.event.pull_request.number }}
       state-bucket: my-terraform-state

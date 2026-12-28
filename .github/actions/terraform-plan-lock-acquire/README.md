@@ -33,7 +33,7 @@ steps:
       aws-region: us-east-1
 
   - id: lock
-    uses: NerdIT-Tech/.github/.github/actions/terraform-plan-lock-acquire@terraform-plan-lock-acquire/v1
+    uses: NerdIT-Tech/actions/.github/actions/terraform-plan-lock-acquire@terraform-plan-lock-acquire/v1
     with:
       pr-number: ${{ github.event.pull_request.number }}
       actor: ${{ github.actor }}

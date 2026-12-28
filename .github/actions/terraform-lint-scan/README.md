@@ -26,7 +26,7 @@ same way `yaml-lint` and `actionlint` do in this repo.
 steps:
   - uses: actions/checkout@v7
 
-  - uses: NerdIT-Tech/.github/.github/actions/terraform-lint-scan@terraform-lint-scan/v2
+  - uses: NerdIT-Tech/actions/.github/actions/terraform-lint-scan@terraform-lint-scan/v2
     with:
       tofu-version: "1.13.13"
 ```

@@ -157,7 +157,7 @@ def test_every_releasable_unit_is_registered(where, key):
     """A unit absent from `packages` is never tagged, so `@v1` never exists.
 
     `.github/workflows/README.md` instructs consumers to call a reusable
-    workflow as `NerdIT-Tech/.github/<path>@v1`. release-please only opens a
+    workflow as `NerdIT-Tech/actions/<path>@v1`. release-please only opens a
     release PR for a path listed in `packages`, so an unregistered path leaves
     the consumer pinning `<component>/v<major>` to a tag that does not exist --
     a hard resolution failure in the consumer's workflow, pointing at a file

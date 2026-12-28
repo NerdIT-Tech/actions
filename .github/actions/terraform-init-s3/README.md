@@ -20,7 +20,7 @@ permissions:
 steps:
   - uses: actions/checkout@v7
 
-  - uses: NerdIT-Tech/.github/.github/actions/terraform-init-s3@terraform-init-s3/v2
+  - uses: NerdIT-Tech/actions/.github/actions/terraform-init-s3@terraform-init-s3/v2
     with:
       tofu-version: "1.13.13"
       role-to-assume: arn:aws:iam::123456789012:role/terraform-ci

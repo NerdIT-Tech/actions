@@ -5,13 +5,13 @@ own subdirectory with an `action.yml` at its root.
 
 ## Conventions
 
-- **Layout**: one directory per action, e.g. `setup-go/action.yml`, `publish-release/action.yml`.
+- **Layout**: one directory per action, e.g. `setup-go-env/action.yml`, `publish-release/action.yml`.
 - **Versioning**: each action is released independently via release-please, scoped to commits that touch its directory. Tags look like `<action>/v1.2.0`, with a floating `<action>/v1` major tag that callers should pin to instead of `main`.
 - **Referencing from another repo**:
 
   ```yaml
   steps:
-    - uses: NerdIT-Tech/.github/.github/actions/setup-go@setup-go/v1
+    - uses: NerdIT-Tech/actions/.github/actions/setup-go-env@setup-go-env/v0
       with:
         go-version: "1.22"
   ```
@@ -26,8 +26,8 @@ own subdirectory with an `action.yml` at its root.
   still need the fully-qualified form above.
 
   A composite action's `./`-relative `uses:` resolves against the *caller's*
-  checkout, not against `NerdIT-Tech/.github` — even when the caller is
-  another composite action right next to it in this same repo (#36). `$/`
+  checkout, not against `NerdIT-Tech/actions` — even when the caller is
+  another composite action right next to it in this same repo (NerdIT-Tech/.github#36). `$/`
   replaces that trap; `./` is still wrong here.
 
 See [`../workflows/README.md`](../workflows/README.md) for reusable `workflow_call` workflows.

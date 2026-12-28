@@ -91,14 +91,14 @@ class TestCompositeAction:
         """Internal refs use `$/`; everything else is a 40-hex SHA.
 
         `./` resolves against the caller's checkout, not this repo, so it is
-        wrong inside a composite action (issue #36). A fully-qualified
+        wrong inside a composite action (issue NerdIT-Tech/.github#36). A fully-qualified
         NerdIT-Tech ref is version-consistent only by luck.
         """
         for _, key, value in iter_uses(self.doc):
             kind = classify_reference(value)
             where = f"{self.rel}: {key}: {value}"
             assert kind != "workspace-relative", (
-                f"{where} -- './' resolves against the caller's checkout (#36); "
+                f"{where} -- './' resolves against the caller's checkout (NerdIT-Tech/.github#36); "
                 "use '$/' instead"
             )
             assert kind != "self-qualified", (

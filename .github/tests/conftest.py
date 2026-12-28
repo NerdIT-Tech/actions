@@ -114,7 +114,7 @@ def classify_reference(ref: str) -> str:
 
 
 REPO_OWNER = "NerdIT-Tech"
-REPO_NAME = ".github"
+REPO_NAME = "actions"
 
 # The one place a fully-qualified self-reference is allowed. Cross-repo callers
 # of reusable-semantic-pr-title.yml ended in `startup_failure` from 2026-12-06

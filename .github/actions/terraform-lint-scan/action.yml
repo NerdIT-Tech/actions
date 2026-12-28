@@ -43,7 +43,7 @@ runs:
     # Sibling actions below are referenced with the self-repository `$/`
     # prefix (not ./-relative), since a composite action's ./-relative uses:
     # resolves against the top-level caller's checkout, not this repo --
-    # see #36.
+    # see NerdIT-Tech/.github#36.
     - uses: $/.github/actions/terraform-fmt
       with:
         tofu-version: ${{ inputs.tofu-version }}

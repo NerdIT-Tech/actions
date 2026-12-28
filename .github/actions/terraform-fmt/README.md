@@ -15,7 +15,7 @@ up inline on the PR's "Files changed" tab -- the same way `yaml-lint` and
 steps:
   - uses: actions/checkout@v7
 
-  - uses: NerdIT-Tech/.github/.github/actions/terraform-fmt@terraform-fmt/v2
+  - uses: NerdIT-Tech/actions/.github/actions/terraform-fmt@terraform-fmt/v2
     with:
       tofu-version: "1.13.13"
 ```
