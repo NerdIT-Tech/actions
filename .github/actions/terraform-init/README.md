@@ -13,7 +13,7 @@ needs no backend or credentials at all.
 steps:
   - uses: actions/checkout@v7
 
-  - uses: NerdIT-Tech/.github/.github/actions/terraform-init@terraform-init/v2
+  - uses: NerdIT-Tech/actions/.github/actions/terraform-init@terraform-init/v2
     with:
       tofu-version: "1.13.13"
       no-backend: "true"

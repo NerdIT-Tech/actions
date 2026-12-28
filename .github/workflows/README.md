@@ -15,7 +15,7 @@ NerdIT-Tech repos, e.g. [`reusable-semantic-pr-title.yml`](reusable-semantic-pr-
   ```yaml
   jobs:
     build:
-      uses: NerdIT-Tech/.github/.github/workflows/reusable-build-go.yml@reusable-build-go/v0
+      uses: NerdIT-Tech/actions/.github/workflows/reusable-build-go.yml@reusable-build-go/v0
       with:
         go-version: "1.22"
   ```
@@ -33,7 +33,7 @@ NerdIT-Tech repos, e.g. [`reusable-semantic-pr-title.yml`](reusable-semantic-pr-
   ```yaml
   jobs:
     codeql:
-      uses: NerdIT-Tech/.github/.github/workflows/reusable-codeql.yml@reusable-codeql/v0
+      uses: NerdIT-Tech/actions/.github/workflows/reusable-codeql.yml@reusable-codeql/v0
       permissions:
         actions: read         # CodeQL workflow metadata (private repo)
         contents: read        # checkout

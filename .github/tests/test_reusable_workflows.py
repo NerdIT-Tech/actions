@@ -127,7 +127,7 @@ class TestReusableWorkflow:
 
         A group set here is invisible to the caller, who can't turn it off,
         and any input left out of it can make two calls in one run cancel each
-        other (#201).
+        other (NerdIT-Tech/.github#201).
         """
         declared = ["workflow level"] if "concurrency" in self.doc else []
         declared += [
@@ -163,7 +163,7 @@ class TestReusableWorkflow:
             if is_exempt_self_reference(self.rel, value):
                 continue
             assert kind != "workspace-relative", (
-                f"{where} -- './' resolves against the caller's checkout (#36); "
+                f"{where} -- './' resolves against the caller's checkout (NerdIT-Tech/.github#36); "
                 "use '$/' instead"
             )
             assert kind != "self-qualified", (

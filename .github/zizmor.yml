@@ -1,7 +1,7 @@
 rules:
   forbidden-uses:
     config:
-      # Nothing inside this repo may reference NerdIT-Tech/.github by full
+      # Nothing inside this repo may reference NerdIT-Tech/actions by full
       # name. `$/` resolves to the running commit, so it is both correct and
       # inherently version-consistent; a full-name ref reintroduces the
       # desync where a caller pins one component and loads another. This is
