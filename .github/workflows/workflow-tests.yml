@@ -10,6 +10,7 @@ on:
       - ".github/workflows/**"
       - ".github/actions/**"
       - ".github/tests/**"
+      - "README.md"
       - ".github/zizmor.yml"
       - ".github/actionlint.yaml"
       # Release PRs change only changelogs and the manifest. Their new major tag
@@ -23,6 +24,7 @@ on:
       - ".github/workflows/**"
       - ".github/actions/**"
       - ".github/tests/**"
+      - "README.md"
       # Same exclusion as pull_request: covers the merge of a release PR.
       - "!**/CHANGELOG.md"
   workflow_dispatch:
