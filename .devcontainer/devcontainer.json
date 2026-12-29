@@ -1,14 +1,21 @@
 {
-  "name": "NerdIT .Github",
+  "name": "NerdIT actions",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu26.04",
   "remoteUser": "vscode",
+  "containerUser": "vscode",
   "features": {
-    "ghcr.io/nerdit-tech/devcontainer-features/opencode:0": {},
-    "ghcr.io/nerdit-tech/devcontainer-features/opencode-data:0": {},
-    "ghcr.io/devcontainers/features/github-cli:1": {
-      "version": "latest"
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "os-provided",
+      "installTools": false
     },
-    "ghcr.io/guiyomh/features/just:0": {}
+    "ghcr.io/devcontainers-extra/features/opentofu:1": {
+      "version": "1.13.13"
+    },
+    "ghcr.io/roul/devcontainer-features/bitwarden-cli:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers-extra/features/claude-code:2": {},
+    "ghcr.io/nerdit-tech/devcontainer-features/claude-cache:0": {}
   },
-  "containerUser": "vscode"
+  // The versions that reusable-workflow-tests.yml installs in CI.
+  "postCreateCommand": "python3 -m pip install --user --break-system-packages pytest==9.0.2 PyYAML==6.0.3"
 }
