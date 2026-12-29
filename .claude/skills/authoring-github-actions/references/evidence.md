@@ -327,7 +327,7 @@ Primary sources only, retrieved 2026-12-28. Sources in the same repository share
 
 ## Conflicts and gaps
 
-- **`$/` in cross-repository reusable workflows.** The docs state it works. The repository's incident says a step-level `$/` in a called workflow began failing on 2026-12-06, and its commit message marks the cause as an unconfirmed hypothesis. I found no changelog entry or docs caveat. Needs a live test.
+- **`$/` in cross-repository reusable workflows.** The docs state it works. The repository's incident of 2026-12-06 seemed to contradict them, but the run pages show that GitHub's default block on `pull_request_target` caused it. Needs a live test.
 - **`$/` inside `action.yml` on 2.336 and 2.337.** The changelog promises composites from 2.336.0, yet runner 2.338.0 shipped [Accept `$/` in action manifests](https://github.com/actions/runner/pull/4669), which adds it to a second manifest parser. Inference: 2.336 works through the older parser. Not tested. Recommend 2.338.0 or newer for self-hosted runners.
 - **actionlint lags.** Version 1.7.12 (2026-03-30) is the latest and rejects `$/`; [issue 711](https://github.com/rhysd/actionlint/issues/711) and [pull request 732](https://github.com/rhysd/actionlint/pull/732) are open. A search of its source also found no `cache-mode` support, so that key probably needs an ignore as well.
 - **Pinning advice conflicts by page.** docs-manage-actions recommends major tags, docs-secure-use recommends a lockfile then SHAs, docs-metadata-syntax calls a SHA the safest, and zizmor requires hashes for everything by default. They address different readers: publisher convenience against consumer security.

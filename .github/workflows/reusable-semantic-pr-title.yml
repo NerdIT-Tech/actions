@@ -1,5 +1,10 @@
 # Release component: reusable-semantic-pr-title
 # Pin from another repo as reusable-semantic-pr-title.yml@reusable-semantic-pr-title/v0.
+#
+# Checks a pull request title and comments on the pull request when it's
+# invalid. Call it from pull_request. GitHub blocks pull_request_target in public
+# repositories by default. On a pull request from a fork, the check still fails
+# on an invalid title but can't comment.
 name: Semantic PR Title
 
 on:
@@ -64,10 +69,11 @@ jobs:
     steps:
       # Reference the composite action by its fully-qualified, hash-pinned
       # name, the form .github/actions/README.md documents for callers outside
-      # this repo, rather than the self-repository `$/` prefix. Callers in
-      # other repositories started failing at startup on 2026-12-06; this
-      # step was the one `$/` reference they resolve. Bump the hash with the
-      # action's release.
+      # this repo, rather than the self-repository `$/` prefix. This form was
+      # adopted when callers started failing at startup on 2026-12-06. The cause
+      # turned out to be GitHub's block on pull_request_target, not `$/`. Keep
+      # it until a call from another repository shows that a `$/` step works
+      # here (#8). Bump the hash with the action's release.
       - uses: NerdIT-Tech/actions/.github/actions/semantic-pull-request@3d72b28099cb73db7facd122cf130b46e108d9ce  # semantic-pull-request/v1.0.2
         with:
           types: ${{ inputs.types }}

@@ -4,8 +4,8 @@ Checked 2026-12-28 by reading sources. No workflow was run.
 
 ## 1. Does step-level `$/` work when the caller is in another repository?
 
-Evidence: the documentation says yes: "`$/` always resolves against the repository of the file it appears in, not the repository that called it." (docs-workflow-syntax) This repository saw the opposite. Callers of `reusable-semantic-pr-title.yml` ended in `startup_failure` from 2026-12-06, and commit 683ca1a replaced the reference. That commit calls its explanation unconfirmed.
-Status: open. Every reusable workflow here with a `$/` step is exposed.
+Evidence: the documentation says yes: "`$/` always resolves against the repository of the file it appears in, not the repository that called it." (docs-workflow-syntax) This repository's own incident isn't evidence against it. Callers of `reusable-semantic-pr-title.yml` ended in `startup_failure` from 2026-12-06, and commit 683ca1a replaced the `$/` step as an unconfirmed fix. The run pages show another cause: GitHub blocks `pull_request_target` in public repositories by default. The calls passed after the callers moved to `pull_request`, but by then the `$/` step was gone.
+Status: open, but probably yes. No call from another repository has tested it (#8).
 Settle it by: calling `reusable-lint-go.yml` from another repository at its current release.
 Until then: test each reusable workflow from another repository before relying on it.
 

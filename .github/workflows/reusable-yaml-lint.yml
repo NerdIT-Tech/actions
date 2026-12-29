@@ -1,5 +1,8 @@
 # Release component: reusable-yaml-lint
 # Pin from another repo as reusable-yaml-lint.yml@reusable-yaml-lint/v0.
+#
+# Lints the YAML files that a pull request or push changes. Call it from
+# pull_request or push.
 name: YAML Lint
 
 on:

@@ -45,7 +45,7 @@ Done when every rule in that file is met or its exception is explained in a comm
 
 **References**
 - Third-party: full SHA plus an exact version comment (`# v7.0.1`), looked up from the release and never recalled. Keep these pins in `action.yml` even if the repository adopts a lockfile, which does not cover composites on their own.
-- This repository: `$/.github/...` with no `@ref`. Step-level `./` resolves in the caller's checkout. Before adding a `$/` step to a reusable workflow, read [open question 1](references/open-questions.md): it has failed for cross-repository callers.
+- This repository: `$/.github/...` with no `@ref`. Step-level `./` resolves in the caller's checkout. Before adding a `$/` step to a reusable workflow, read [open question 1](references/open-questions.md): no call from another repository has tested it.
 - Checkout: `persist-credentials: false` unless a later step needs git access.
 
 **Failure**

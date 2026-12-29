@@ -1,5 +1,9 @@
 # Release component: reusable-actionlint
 # Pin from another repo as reusable-actionlint.yml@reusable-actionlint/v0.
+#
+# Lints every workflow in the calling repository. Works with any trigger. The
+# caller needs .github/actionlint-matcher.json, which turns findings into
+# annotations.
 name: Actionlint
 
 on:
